@@ -697,6 +697,22 @@ class AbacusODataQueryBuilder
 
         return $relation.'('.implode(';', $options).')';
     }
+    /**
+     * Validate field name to prevent injection attacks.
+     *
+     * OData field names should contain only alphanumeric characters, underscores,
+     * and forward slashes (for navigation properties).
+     *
+     * @throws InvalidArgumentException
+     */
+    private function validateFieldName(string $field): void
+    {
+        if (! preg_match('/^[a-zA-Z_][a-zA-Z0-9_\/]*$/', $field)) {
+            throw new InvalidArgumentException(
+                "Invalid field name '{$field}'. Field names must start with a letter or underscore and contain only alphanumeric characters, underscores, and forward slashes."
+            );
+        }
+    }
 
     /**
      * Format values for OData.
